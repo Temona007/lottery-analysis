@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal lottery draw analyzer — Mega Millions & Powerball" />
+  <title>Lottery Draw Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">Lottery Draw Analyzer</h1>
+      <p class="tagline">Private tool — past draws, simple stats, suggested picks for the next game</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="panel game-panel" aria-labelledby="game-label">
+      <h2 id="game-label" class="panel-title">Game</h2>
+      <div class="game-toggle" role="group" aria-label="Select lottery game">
+        <button type="button" class="game-btn is-active" data-game="megamillions" aria-pressed="true">
+          Mega Millions
+        </button>
+        <button type="button" class="game-btn" data-game="powerball" aria-pressed="false">
+          Powerball
+        </button>
+      </div>
+      <p class="game-hint" id="game-hint">White balls 1–70 · Mega Ball 1–25</p>
+    </section>
+
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Past draws</h2>
+        <button type="button" class="btn-secondary" id="btn-demo">Load demo data</button>
+      </div>
+      <p class="help">
+        One draw per line: <code>4,12,19,33,67|14</code> (five whites, then <code>|</code>, then the bonus ball).
+      </p>
+      <label class="sr-only" for="draws-input">Draw lines</label>
+      <textarea
+        id="draws-input"
+        class="draws-textarea"
+        rows="10"
+        spellcheck="false"
+        placeholder="Paste or type draws here…"
+      ></textarea>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btn-analyze">
+          <span class="btn-label">Analyze &amp; generate 10 sets</span>
+        </button>
+      </div>
+      <p class="error" id="input-error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel results-panel" id="results-section" hidden>
+      <h2 class="panel-title">Suggested picks</h2>
+      <p class="disclaimer">
+        For personal use only. Drawings are random; past results do not predict future outcomes.
+      </p>
+      <div class="stats-bar" id="stats-summary" aria-live="polite"></div>
+      <ol class="picks-grid" id="picks-list"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo data is fictional for UI testing. Replace with your own recorded results.</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
